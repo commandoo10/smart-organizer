@@ -1,3 +1,49 @@
+from pathlib import Path
+import streamlit as st
+import streamlit.components.v1 as components
+
+st.set_page_config(
+    page_title="منظّم مذاكرة تالتة ثانوي",
+    layout="wide",
+    initial_sidebar_state="collapsed",
+)
+
+# إزالة هوامش Streamlit الافتراضية ليكون العرض أقرب للتطبيق الكامل
+st.markdown(
+    """
+    <style>
+        .block-container {
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+            padding-left: 0.5rem;
+            padding-right: 0.5rem;
+            max-width: 100%;
+        }
+        iframe {
+            width: 100%;
+            border: none;
+            border-radius: 12px;
+        }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
+BASE_DIR = Path(__file__).resolve().parent
+CANDIDATES = [
+    BASE_DIR / "study_planner_30_days.html",
+    BASE_DIR / "index.html",
+    BASE_DIR / "planner.html",
+]
+
+html_path = next((p for p in CANDIDATES if p.exists()), None)
+
+if html_path is None:
+    st.error("ملف HTML مش موجود جنب app.py. ارفع `study_planner_30_days.html` في نفس مجلد `app.py`.")
+    st.stop()
+
+html_code = html_path.read_text(encoding="utf-8")
+components.html(html_code, height=1150, scrolling=True)
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" class="dark">
 <head>
